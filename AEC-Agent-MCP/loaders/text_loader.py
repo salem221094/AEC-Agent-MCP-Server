@@ -1,0 +1,9 @@
+from pathlib import Path
+from llama_index.core import Document
+
+
+def load_text(file_path: Path) -> list[Document]:
+    """Loads a text file and returns a list containing a single LlamaIndex Document."""
+    with open(file_path, "r", encoding="utf-8") as f:
+        text = f.read()
+    return [Document(text=text, metadata={"file_path": str(file_path)})]
